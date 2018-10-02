@@ -1,40 +1,38 @@
 # Welcome to **Rallf SDK NodeJS Edition**!
-#### A toolset for creating Tasks for [RALLF](https://alpha.rallf.com/) using [NodeJS](https://alpha.rallf.com/)
+#### A toolset for creating Tasks for [RALLF](https://alpha.rallf.com/) using [NodeJS](https://nodejs.com) and [selenium-webdriver][0].
 
 Provides a simple and powerfull way of automating **tasks** and **testing**.  
-Makes use of [wd](https://github.com/admc/wd), wich uses the json-wire-protocol to comunicate with [Selenium](http://www.seleniumhq.org/).
 
 #### Simple example:
 Grabs title from `https://github.com`
-```javascript
-class SimpleTask extends Task {
-  constructor(){
-    super()
+```js
+/* File: 'src/main.js' */
+const Task = require('../Execution/Task');
+
+class MyFirstTask extends Task {
+  constructor() {
+    super();
   }
-  run(){
-    let device = this.device
-    let logger = this.logger
 
-    logger.debug("Started")
+  run() {
+    let device = this.device;
+    let logger = this.logger;
+    let robot = this.robot;
+    let input = this.input;
 
-    device.init({ browserName: 'chrome '},
-      () => {
-        logger.debug("Initted");
-        device.get("https://github.com", _ => {
-          device.title((err, title) => {
-            logger.debug(title)
-            this.finish()
-          })
-        })
-      })
+    logger.debug("Task Asdfsd started with robot: " + robot.self.alias);
+
+    // Must return a promise
+    return device.get('https://github.com/')
+      .then(_ => device.getTitle())
+      .then(_ => logger.debug('title: ' + _));
   }
 }
+module.exports = MyFirstTask;
 ```
 
+Check [this]() for more info on how to create tasks.
 
-#### Other Languajes:
-* [ ] [PHP](https://github.com/RobotUnion/rallf-php-sdk)
-* [ ] Python
-* [ ] C#
-* [ ] Java
+
+[0]: https://www.npmjs.com/package/selenium-webdriver
 
