@@ -1,7 +1,15 @@
 # Welcome to **Rallf SDK NodeJS Edition**!
 #### A toolset for creating Tasks for [RALLF](https://alpha.rallf.com/) using [NodeJS](https://nodejs.com) and [selenium-webdriver][0].
 
-Provides a simple and powerfull way of automating **tasks** and **testing**.  
+Provides a simple and powerfull way of creating RALLF [**tasks**](https://github.com/RobotUnion/rallf-sdk/wiki/Task) and **testing**.  
+
+#### Index
+* [Getting Started]()
+* [Creating Tasks]()
+* [Running Tasks]()
+* [Technical Docs]()
+
+
 
 #### Simple example:
 Grabs title from `https://github.com`
@@ -20,7 +28,7 @@ class MyFirstTask extends Task {
     let robot = this.robot;
     let input = this.input;
 
-    logger.debug("Task Asdfsd started with robot: " + robot.self.alias);
+    logger.debug("Task MyFirstTask started with robot: " + robot.self.alias);
 
     // Must return a promise
     return device.get('https://github.com/')
@@ -30,8 +38,6 @@ class MyFirstTask extends Task {
 }
 module.exports = MyFirstTask;
 ```
-
-Check [this]() for more info on how to create tasks.
 
 
 [0]: https://www.npmjs.com/package/selenium-webdriver
