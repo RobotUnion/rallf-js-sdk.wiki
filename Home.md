@@ -7,7 +7,7 @@ Provides a simple and powerfull way of creating RALLF [**tasks**](https://github
 * [Getting Started](https://github.com/RobotUnion/rallf-sdk/wiki/Getting-Started)
 * [Creating Tasks](https://github.com/RobotUnion/rallf-sdk/wiki/Creating-Tasks)
 * [Running Tasks](https://github.com/RobotUnion/rallf-sdk/wiki/Running-Tasks)
-* [Technical Docs](https://github.com/SeleniumHQ/selenium/wiki/WebDriverJs)
+* [Technical Docs](https://github.com/RobotUnion/rallf-sdk/wiki/Technical-Docs)
 
 
 
