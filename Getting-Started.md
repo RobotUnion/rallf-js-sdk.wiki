@@ -1,88 +1,81 @@
-# Getting Started
-
-## First steps
+## Getting Started
 ### Installation
-* Create a new node project `npm init`
-* Run `npm install rallf-sdk` to install the sdk
+* Run `npm install rallf-js-sdk --save` to install the sdk
 
-### Create simple Robot Task
-  * ~~Use the included generator: `rallf-sdk init`~~
-    * ~~This will guide you through the process of creating a rallf task.~~
-  * Create the RobotApp manifest `manifest.json` within the `config` folder
+### Create simple Task
+  1. Create an empty folder: `mkdir test-task && cd test-task`
+  2. Init with npm: `npm init`
+  3. Install the sdk: `npm install rallf-js-sdk -s`
+  4. Create the manifest [`config/manifest.json`](https://github.com/RobotUnion/rallf-js-sdk/wiki/Manifest) to fit your needs:
 
-    ```json
-    {
-      "name": "robot-dev-example",
-      "type": "web",
-      "main": "src/main.js",
-      "version_name": "1.0.0",
-      "key": "access_key",
-      "secret": "access_secret",
-      "language": "nodejs|python",
-      "capabilities": {
-        "browserName": "firefox|chrome",
-        "headless": false
-      }
+```js
+{
+  "name": "robot-dev-example",
+  "main": "src/main.js",
+  "version": "1.0.0",
+  "language": "nodejs",
+  "skills": {
+    "Facebook": {
+      "like"
     }
-    ```
-      * The **name** of your task will be the one in `manifest.json`
-      * You can get the access key and secret from [RALLF Panel](https://alpha.rallf.com/)
-      * `main`: should be the main file of the RobotApp `src/main.js`
+  }
+}
+```
+  * `name`: this is the name of your task over at [alpha.rallf.com](https://alpha.rallf.com)
+  * `main`: the main file of the Task `src/main.js`
+  * `version`: version of your task
+  * `language`: this is just to tell the incubator what language the task is
+  * `skills`: list of skills this Task is going to use
 
+  5. Now you can also create the main file of your task `src/main.js`:
+  
+```js
+  /* File: 'src/main.js' */
+  const rallf = require('rallf-js-sdk');
 
-  * Create a `src` folder within your app folder
-  * Now create the main file for your app `main.js` inside `src`
-
-  * RobotApp Example
-    ```js
-    /*
-      File: 'src/main.js'
-    */
-    const Task = require('../Execution/Task');
-
-    class MyFirstTask extends Task {
-      constructor() {
-        super();
-      }
-
-      error(err) {
-        this.logger.error('There has been an error ' + err);
-        this.finish(1);
-      }
-
-      onFinish() {
-        this.logger.debug("On finish");
-      }
-
-      onBeforeStart() {
-        this.logger.debug("Before start");
-      }
-
-      run() {
-        let device = this.device;
-        let logger = this.logger;
-        let robot = this.robot;
-        let input = this.input;
-
-        logger.debug("Task Asdfsd started with robot: " + robot.self.alias);
-
-        // Must return a promise
-        return device.get('https://github.com/')
-          .then(_ => device.getTitle())
-          .then(_ => logger.debug('title: ' + _));
-      }
+  class RobotDevExample extends rallf.Task {
+    constructor() {
+      super();
+      this.firefox = null;
     }
-    module.exports = MyFirstTask;
-    ```
-    * First you need to require `Task` from `Execution/Task`
-    * Now create a class to extend `Task` from
-    * Finally create a `run` function, this funtion is going to run when the **RobotApp** runs
-    * Check the docs here: [selenium-webdriver](https://www.npmjs.com/package/selenium-webdriver)
 
-### Run Locally
-This will **run** the task as and log locally.
-```
-$ node ./node_modules/rallf-sdk/bin/rallf-js-runner.js .
-```
-Usage: rallf-js-runner.js **<task_path>** **<json_robot>** **<json_input>**
+    /**
+     * This function will run once everything is properly loaded and set to go
+     */
+    async run() {
 
+      // Initialize firefox and return instance of WebDriver
+      this.firefox = await this.devices.get('firefox');
+
+      // You can log stuff via the available logger
+      this.logger.debug(`Task RobotDevExample started with robot: ${robot.kb.id}`);
+
+      // Let's load github.com
+      await this.firefox.get('https://github.com');
+
+      // Let's get the title
+      let title = await this.firefox.getTitle();
+
+      return title;
+    }
+  }
+  module.exports = MyFirstTask;
+``` 
+  Okey let me explain the above:  
+  1. First of all we import the `rallf-js-sdk`.  
+  2. We create a class that extends from **rallf.Task**.  
+  3. We define an async method `run` wich is the main method of the **Task**, this means that, if the task is not a [lib]() it will be the "entrypoint or Main" of the task.  
+  4. Inside run we first get access to firefox, via `this.device.get` method, wich will return an instance of [WebDriver](), if the task has requested access to that device, it will be available when it requests it.  
+  5. There is a logger available to you via [`this.logger`]()  
+  6. After that we tell firefox to load github.com   
+  7. Once firefox has loaded the page we then ask for the title of the page and return it.  
+
+## Optional
+* Optionaly you can create a mock file (_if your task delegates or uses some skill_):
+  * `mocks/test.mock.js` [Example](./examples/basic-example/mocks/test.mock.js)
+* Create a robot if needed:
+  * `robots/robot-test` [Example](./examples/basic-example/robots/robot-test)
+
+## Running 
+You will now if everything went OK
+`node ./node_modules/.bin/rallf-runner --mock test --input {}`
