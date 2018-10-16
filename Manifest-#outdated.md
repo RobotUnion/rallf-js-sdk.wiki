@@ -1,4 +1,4 @@
-### Manifest - `config/manifest.json`
+### Manifest - `config/manifest.json` - #outdated
 This document explains what the manifest is used for an what parameters will it have.
 
 
