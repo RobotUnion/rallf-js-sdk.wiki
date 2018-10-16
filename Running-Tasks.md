@@ -4,16 +4,27 @@ There are multiple ways of running your task, [locally](#running-locally) or in 
 
 
 ## Running locally
-`* Prefered for development *`
+`* Prefered for development *`  
+Add script to package.json:  
+```json
+{
+    "scripts": {
+        "run": "rallf-js-sdk run --input {}",
+        "run:test": "rallf-js-sdk run --mock test --input {}",
+    }
+}
+```
 
 From the task folder run the following:
-```
-$ npm run launch
+```bash
+$ npm run run
+# Or optionally you can do:
 $ node node_modules/rallf-sdk/bin/rallf-js-runner.js .
 ```
 
 ## Running Incubator
 You will need to install the [Incubator](https://github.com/EntropyFactory/rallf-incubator) first for this to work.
+> You should test with incubator before uploading to the market, for best results.
 
 Once you install the incubator and is running you can do:
 ```
