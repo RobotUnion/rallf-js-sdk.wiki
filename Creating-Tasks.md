@@ -1,9 +1,9 @@
-# Creating Tasks 
+# Creating Tasks - #outdated
 Here is an explanation on how to create RALLF [Tasks](https://github.com/RobotUnion/rallf-sdk/wiki/Task).
 
 There are tow ways of generating a task:
 * [Manual](#manual) - you must create all files and install the sdk
-* [Automatic](#automatic) - its done automatically for you **#not-supported-yet**
+* ~~[Automatic](#automatic) - its done automatically for you **#not-supported-yet**~~
 
 ### Manual
 1. Create a new folder
