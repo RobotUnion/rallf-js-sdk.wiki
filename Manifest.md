@@ -3,7 +3,7 @@ This document explains what the manifest is used for an what parameters will it 
 
 
 Example manifest.json:
-```json
+```jsonc
 {
   "name": "war-robot",
   "main": "src/main.js",
@@ -11,7 +11,10 @@ Example manifest.json:
   "language": "nodejs",
   "type": "task",
   "skills": {
-        // Series of skills the task will use
+    // A series of skills and methods that the task will use
+    "Facebook": [
+      "like"
+    ]
   }
 }
 ```
@@ -26,7 +29,7 @@ The version of your task
 The language of the task can be: `nodejs` or `python`.
 
 ### Type
-If your task is a task or a [skill]():
+If your task is a task or a [skill](https://github.com/RobotUnion/rallf-js-sdk/wiki/Skill):
 * `task` - Main type
 * `skill` - Does very specific things, may manage credentials
 
