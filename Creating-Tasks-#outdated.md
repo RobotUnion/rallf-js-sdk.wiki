@@ -16,58 +16,94 @@ There are tow ways of generating a task:
 `npm install rallf-sdk --save`
 5. Now you can create the needed folder/file structure:
 ```
+|-- mocks
+  `-- test.mock.js
 |-- config
-   `-- manifest.json
+  `-- manifest.json
 |-- src
-   `-- main.js
+  `-- main.js
+|-- robots
+  `-- test-robot
 \-- package.json
 ```
 Example of `config/manifest.json`:
-```json
+```js
+/* File: 'config/manifest.json' */
 {
   "name": "robot-dev-example",
   "type": "web",
   "main": "src/main.js",
-  "version_name": "1.0.0",
-  "key": "access_key",
-  "secret": "access_secret",
-  "language": "nodejs|python",
-  "capabilities": {
-    "browserName": "firefox|chrome",
-    "headless": false
+  "version": "1.0.0",
+  "language": "nodejs",
+  "skills": {
+    
   }
 }
 ```
 Example of `src/main.js`:
 ```js
-const Task = require('../Execution/Task');
+/* File: 'src/main.js' */
+const rallf = require('rallf-js-sdk');
 
-class MyFirstTask extends Task {
+class RobotDevExample extends rallf.Task {
   constructor() {
     super();
+    this.firefox = null;
   }
 
-  onFinish() {
-    this.logger.debug("On finish");
-  }
+  /**
+   * This function will run once everything is properly loaded and set to go
+   */
+  async run() {
 
-  run() {
-    let device = this.device;
-    let logger = this.logger;
-    let robot = this.robot;
-    let input = this.input;
+    // Initialize firefox and return instance of WebDriver
+    this.firefox = await this.devices.get('firefox');
 
-    logger.debug("Task Asdfsd started with robot: " + robot.self.alias);
+    // You can log stuff via the available logger
+    this.logger.debug(`Task RobotDevExample started with robot: ${robot.kb.id}`);
 
-    // Must return a promise
-    return device.get('https://github.com/')
-      .then(_ => device.getTitle())
-      .then(_ => logger.debug('title: ' + _));
+    // Let's load github.com
+    await this.firefox.get('https://github.com');
+
+    // Let's get the title
+    let title = await this.firefox.getTitle();
+
+    return title;
   }
 }
 module.exports = MyFirstTask;
 ```
-
+Example of `mocks/test.mock.js`:
+```js
+/* File: 'mocks/test.mock.js' */
+module.exports = {
+  skills: {
+    Facebook: {
+      methods: {
+        like: {
+          callback: (data, task) => {
+            task.emit('facebook liked', {
+              data: {
+                resp: 'Liked task'
+              }
+            });
+          }
+        }
+      }
+    }
+  },
+  robot: {
+    cwd: './robots/robot-test'
+  },
+  devices: [
+    {
+      name: "firefox",
+      path: 'C:\\Program Files (x86)\\Mozilla Firefox\\firefox.exe',
+      profile: 'RobotData\\firefox-profile'
+    }
+  ]
+};
+```
 
 ### Automatic
 Using `rallf-sdk generate`
