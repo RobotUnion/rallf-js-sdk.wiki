@@ -1,4 +1,4 @@
-# Creating Tasks - #outdated
+# Creating Tasks 
 Here is an explanation on how to create RALLF [Tasks](https://github.com/RobotUnion/rallf-sdk/wiki/Task).
 
 There are tow ways of generating a task:
