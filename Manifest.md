@@ -8,6 +8,8 @@ Example manifest.json:
   "name": "war-robot",
   "main": "src/main.js",
   "version": "1.0.0",
+  "sdk_version": "0.0.9",
+  "fqtn": "com.example.task", // Must be a valid FQDN, FQTN (Fully Qualified Task Name)
   "language": "nodejs",
   "type": "task",
   "skills": {
@@ -24,6 +26,12 @@ Specifies wich file should be treated as the main file of the app, the file that
 
 ### Version Name
 The version of your task
+
+### Sdk Version
+The version of the sdk used
+
+## FQTN
+This is a unique identifier for your task, must be a valid [FQDN](https://es.wikipedia.org/wiki/FQDN)
 
 ### Language
 The language of the task can be: `nodejs` or `python`.
