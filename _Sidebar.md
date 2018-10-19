@@ -11,4 +11,5 @@
 
 ## [Technical](https://github.com/RobotUnion/rallf-js-sdk/wiki/Technical-Docs)
 * [Events](https://github.com/RobotUnion/rallf-js-sdk/wiki/Events)
+* [Mocks](https://github.com/RobotUnion/rallf-js-sdk/wiki/Mocks)
 * [Integration](https://github.com/RobotUnion/rallf-js-sdk/wiki/Integration)
