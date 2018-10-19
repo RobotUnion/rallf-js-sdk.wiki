@@ -51,8 +51,9 @@ class TestTask extends rallf.Task {
 
   /**
    * This function will run once everything is properly loaded and set to go
+   * @param {any} input
    */
-  async run() {
+  async start(input) {
 
     // Initialize firefox and return instance of WebDriver
     this.firefox = await this.devices.get('firefox');
