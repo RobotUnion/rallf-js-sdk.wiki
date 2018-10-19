@@ -1,4 +1,4 @@
-## Task `src/integration/robot.js`
+## Robot`src/integration/robot.js`
 This is the class accesible at **Task.robot**
 
 ## Interface
