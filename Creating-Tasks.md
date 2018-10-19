@@ -1,19 +1,15 @@
-# Creating Tasks - #outdated
+# Creating Tasks
 Here is an explanation on how to create RALLF [Tasks](https://github.com/RobotUnion/rallf-sdk/wiki/Task).
 
 There are tow ways of generating a task:
 * [Manual](#manual) - you must create all files and install the sdk
-* ~~[Automatic](#automatic) - its done automatically for you **#not-supported-yet**~~
+* [Automatic](#automatic) - its done automatically for you
 
 ### Manual
-1. Create a new folder
-`mkdir <folder-name>`
-2. Change dir to created folder:
-`cd <folder-name>`
-3. Init npm project
-`npm init`
-4. Install the sdk: 
-`npm install rallf-sdk --save`
+1. Create a new folder: `mkdir test-task`
+2. Change dir to created folder: `cd test-task`
+3. Init npm project: `npm init`
+4. Install the sdk: `npm install rallf-js-sdk --save`
 5. Now you can create the needed folder/file structure:
 ```
 |-- mocks
@@ -30,10 +26,12 @@ Example of `config/manifest.json`:
 ```js
 /* File: 'config/manifest.json' */
 {
-  "name": "robot-dev-example",
+  "name": "test-task",
+  "fqtn": "com.test.task",
   "type": "web",
   "main": "src/main.js",
   "version": "1.0.0",
+  "sdk_version": "1.0.0",
   "language": "nodejs",
   "skills": {
     
@@ -45,7 +43,7 @@ Example of `src/main.js`:
 /* File: 'src/main.js' */
 const rallf = require('rallf-js-sdk');
 
-class RobotDevExample extends rallf.Task {
+class TestTask extends rallf.Task {
   constructor() {
     super();
     this.firefox = null;
@@ -60,7 +58,7 @@ class RobotDevExample extends rallf.Task {
     this.firefox = await this.devices.get('firefox');
 
     // You can log stuff via the available logger
-    this.logger.debug(`Task RobotDevExample started with robot: ${robot.kb.id}`);
+    this.logger.debug(`Task TestTask started with robot: ${robot.kb.id}`);
 
     // Let's load github.com
     await this.firefox.get('https://github.com');
@@ -71,41 +69,40 @@ class RobotDevExample extends rallf.Task {
     return title;
   }
 }
-module.exports = MyFirstTask;
+module.exports = TestTask ;
 ```
 Example of `mocks/test.mock.js`:
 ```js
 /* File: 'mocks/test.mock.js' */
 module.exports = {
-  skills: {
-    Facebook: {
-      methods: {
-        like: {
-          callback: (data, task) => {
-            task.emit('facebook liked', {
-              data: {
-                resp: 'Liked task'
-              }
-            });
+  robot: {
+    cwd: './robots/robot-test',
+    skills: {
+      'com.keff.facebook': {
+        methods: {
+          post(data) {
+            /* Here you can simulate the behaviour of the skill */
+            if (!data.post_message) {
+              return { error: "'post_message' parameter is required" };
+            }
+            return { status: 'successs', message: 'Posted: ${data.post_message}' };
           }
         }
       }
-    }
-  },
-  robot: {
-    cwd: './robots/robot-test'
-  },
-  devices: [
-    {
-      name: "firefox",
-      path: 'C:\\Program Files (x86)\\Mozilla Firefox\\firefox.exe',
-      profile: 'RobotData\\firefox-profile'
-    }
-  ]
+    },
+    devices: [
+      {
+        name: 'firefox',                 // The name of the device, must match the one you request in `Devices.get(device_name)`
+        driver_path: '/path/to/driver',  // Path to driver, geckodriver in this case #optional
+        bin_path: '/path/to/binary',     // Path to binary, firefox in this case #optional
+        headless: false                  // Only for development, if device should be headless
+      }
+    ]
+  }
 };
 ```
 
 ### Automatic
-Using `rallf-sdk generate`
-TODO
+You can start a project by installing rallf-js-sdk globaly,  
+then you can generate a project with: `rallf-init`. Wich will ask some questions.
 
