@@ -1,4 +1,3 @@
-<img src="https://robotunion.net/wp-content/uploads/2016/10/logo-robotunion.png" width="35">
 
 
 ## Introduction
