@@ -6,7 +6,7 @@
 * [Creating Tasks](https://github.com/RobotUnion/rallf-js-sdk/wiki/Creating-Tasks)
 * [Running Tasks](https://github.com/RobotUnion/rallf-js-sdk/wiki/Running-Tasks)
 
-## Resources
+## Task Types
 * [Type: Task](https://github.com/RobotUnion/rallf-js-sdk/wiki/Type:-Task)
 * [Type: Skill](https://github.com/RobotUnion/rallf-js-sdk/wiki/Type:-Skill)
 
