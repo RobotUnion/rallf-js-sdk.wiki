@@ -18,8 +18,16 @@ class Robot{
   // Check if file exists synchronously
   existsSync(filepath: string): Boolean;
 
+  // Delegate to local skill
+  delegateLocal(skill_id: string, skill_method: string, skill_data: string, options: any ): Promise<any>;
+
+  // Delegate to remote skill
+  delegateRemote(skill_id: string, skill_method: string, skill_data: string, options: any ): Promise<any>;
+
 }
 ```
 
+* `delegateLocal` - This delegates an action or function to a [Skill](https://github.com/RobotUnion/rallf-js-sdk/wiki/Type:-Skill)
+* ~~`delegateRemote` - #not-implemented~~
 
 
