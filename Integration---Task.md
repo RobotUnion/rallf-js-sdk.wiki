@@ -34,15 +34,11 @@ class Task {
 
 }
 ```
+## Properties
+* logger: [Logger](https://github.com/RobotUnion/rallf-js-sdk/wiki/Integration---Logger)
+* robot: [Robot](https://github.com/RobotUnion/rallf-js-sdk/wiki/Integration---Robot)
+* devices: [Devices](https://github.com/RobotUnion/rallf-js-sdk/wiki/Integration---Devices)
 
-
-<!-- ## Hooks
-Hooks are methods that if implemented will be executed during the execution lifecycle.  
-If you implement, for example, the `onBeforeStart` hook, it will be executed just before launching the execution.
-
-Available hooks:
-* `onBeforeStart` - will be executed just before launching the execution
-* `onFinish` - will be executed after the execution ends -->
 
 ## Events
 You can subscribe and emit your own events, or you can subscribe to any "native?" events.
