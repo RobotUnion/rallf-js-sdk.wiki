@@ -7,16 +7,16 @@ Robot Interface `src/integration/robot.js`:
 class Robot{
 
   // Read a JSON file from its own root folder
-  readJSON(filepath): Object;
+  readJSON(filepath: string): Object;
 
   // Wrtiea JSON file to its own root folder
-  writeJSON(filepath, object):void;
+  writeJSON(filepath: string, object: Object): void;
 
   // Check if file exists
-  esists(): void;
+  exists(filepath: string, callback: function): void;
 
   // Check if file exists synchronously
-  esistsSync(): Boolean;
+  existsSync(filepath: string): Boolean;
 
 }
 ```
