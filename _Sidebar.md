@@ -1,4 +1,7 @@
-## Basic
+<img src="https://robotunion.net/wp-content/uploads/2016/10/logo-robotunion.png" width="35">
+
+
+## Introduction
 * [Home](https://github.com/RobotUnion/rallf-js-sdk/wiki)
 * [Getting Started](https://github.com/RobotUnion/rallf-js-sdk/wiki/Getting-Started)
 * [Creating Tasks](https://github.com/RobotUnion/rallf-js-sdk/wiki/Creating-Tasks)
