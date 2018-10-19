@@ -1,8 +1,8 @@
-## Task `src/integration/Task.js`
+## Task `src/integration/task.js`
 This is the class you will extend from to create your task.
 
 ## Interface
-Task Interface `src/integration/Task.js`:
+Task Interface `src/integration/task.js`:
 ```ts
 class Task {
   logger: Logger;
