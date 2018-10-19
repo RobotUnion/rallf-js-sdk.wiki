@@ -1,8 +1,6 @@
 ## Task
 This is the main type of Task, the ones that will be consumed by the end-user. And will be used from [market.rallf.com]().
 
-> [**Creating Tasks**](https://github.com/RobotUnion/rallf-js-sdk/wiki/Creating-Tasks)
-
 ## Creating Tasks
 You can create tasks [manually][manually] or using [rallf-init][automatic]
 
