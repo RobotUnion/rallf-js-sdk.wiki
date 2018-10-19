@@ -5,15 +5,15 @@
 * [Running Tasks](https://github.com/RobotUnion/rallf-js-sdk/wiki/Running-Tasks)
 
 ## Resources
-* [Task](https://github.com/RobotUnion/rallf-js-sdk/wiki/Type:-Task)
-* [Skill](https://github.com/RobotUnion/rallf-js-sdk/wiki/Type:-Skill)
-* [Manifest](https://github.com/RobotUnion/rallf-js-sdk/wiki/Manifest)
+* [Type: Task](https://github.com/RobotUnion/rallf-js-sdk/wiki/Type:-Task)
+* [Type: Skill](https://github.com/RobotUnion/rallf-js-sdk/wiki/Type:-Skill)
 
-## [Technical](https://github.com/RobotUnion/rallf-js-sdk/wiki/Technical-Docs)
+## Technical
 * [Events](https://github.com/RobotUnion/rallf-js-sdk/wiki/Events)
 * [Mocks](https://github.com/RobotUnion/rallf-js-sdk/wiki/Mocks)
+* [Manifest](https://github.com/RobotUnion/rallf-js-sdk/wiki/Manifest)
 
-## [Integration](https://github.com/RobotUnion/rallf-js-sdk/wiki/Integration)
+## Integration
 * [Robot](https://github.com/RobotUnion/rallf-js-sdk/wiki/Integration---Robot)
 * [Task](https://github.com/RobotUnion/rallf-js-sdk/wiki/Integration---Task)
 * [Devices](https://github.com/RobotUnion/rallf-js-sdk/wiki/Integration---Devices)
