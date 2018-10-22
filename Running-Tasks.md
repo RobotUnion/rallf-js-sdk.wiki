@@ -1,7 +1,4 @@
-# Running Tasks
-
 There are multiple ways of running your task, [locally](#running-locally) or in the [incubator](#running-incubator).
-
 
 ## Running locally
 `* Prefered for development *`  
