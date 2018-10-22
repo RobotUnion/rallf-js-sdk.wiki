@@ -1,12 +1,11 @@
-## Getting Started
-### Dependencies
+## Dependencies
 You will need to have [NodeJS](https://nodejs.org/es/) and [npm](https://www.npmjs.com/get-npm) installed.
 > Recomended to have Firefox installed as well as [geckodriver](https://github.com/mozilla/geckodriver/releases)
 
-### Installation
+## Installation
 * Run `npm install rallf-js-sdk -g` to install the sdk and have access to global [commands]()
 
-### Create simple Task
+## Create simple Task
   1. Create an empty folder: `mkdir test-task && cd test-task`
   2. Init a task project with: `rallf-init`  
      2.1. Init will ask some questions
@@ -30,7 +29,7 @@ You will need to have [NodeJS](https://nodejs.org/es/) and [npm](https://www.npm
   * `src/main.js` - This is the main file of the task, the one that will get executed
 
 
-### Create simple Skill
+## Create simple Skill
 1. Follow the steps above until 2.
 2. In step 2 pass `--skill` option, this will generate a skill template for you
 3. It will create the same structure as above.
