@@ -52,6 +52,14 @@ Signature: `Robot.readFile(filepath, options): Buffer`
   * `filepath: String`
   * `options: any`
 
+### Robot.createFile
+> Create a file even if sub-directories do not exist
+
+Signature: `Robot.createFile(filepath, data, options): void`
+  * `filepath: String`
+  * `data: any`
+  * `options: any`
+
 ### Robot.exists
 Signature: `Robot.existsSync(filepath, callback): Boolean`
   * `filepath: String`
