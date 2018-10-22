@@ -6,11 +6,17 @@ Robot Interface `src/integration/robot.js`:
 ```ts
 class Robot{
 
-  // Read a JSON file from its own root folder
+  // Read a JSON file from its root folder
   readJSON(filepath: string): Object;
 
-  // Wrtiea JSON file to its own root folder
-  writeJSON(filepath: string, object: Object): void;
+  // Write JSON file to its root folder
+  saveJSON(filepath: string, object: Object): void;
+
+  // Read a JSON file from its root folder
+  readFile(filepath: string): Buffer;
+
+  // Save a file to its root folder
+  saveFile(filepath: string, data: any): void;
 
   // Check if file exists
   exists(filepath: string, callback: function): void;
@@ -26,7 +32,7 @@ class Robot{
 
 }
 ```
-
+* []
 * `delegateLocal` - This delegates an action or function to a [Skill](https://github.com/RobotUnion/rallf-js-sdk/wiki/Type:-Skill)
 * ~~`delegateRemote` - #not-implemented~~
 
