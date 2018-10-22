@@ -106,4 +106,5 @@ module.exports = {
 ### Automatic
 You can start a project by installing rallf-js-sdk globaly,  
 then you can generate a project with: `rallf-init`. Wich will ask some questions.
+   * You can pass `--skill` and a Skill template
 
