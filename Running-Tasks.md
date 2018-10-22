@@ -6,17 +6,17 @@ Add script to package.json:
 ```json
 {
     "scripts": {
-        "run": "rallf-js-sdk run --input {}",
-        "run:test": "rallf-js-sdk run --mock test --input {}",
+        "start": "rallf-runner run --input {}",
+        "start:test": "rallf-runner  run --mock test --input {}",
     }
 }
 ```
 
 From the task folder run the following:
 ```bash
-$ npm run run
+$ npm start
 # Or optionally you can do:
-$ node node_modules/rallf-sdk/bin/rallf-js-runner.js .
+$ node node_modules/.bin/rallf-runner run --task test_task/ --mock test
 ```
 
 ## Running Incubator
