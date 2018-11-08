@@ -9,23 +9,10 @@ You will need to have [NodeJS](https://nodejs.org/es/) and [npm](https://www.npm
   1. Create an empty folder: `mkdir test-task && cd test-task`
   2. Init a task project with: `rallf-init`  
      2.1. Init will ask some questions
-  3. **init** will generate the following file structure (_explained below_)
-  ```
-  |-- config
-    `-- manifest.json
-  |-- mocks
-    `-- test.mock.js
-  |-- robots
-    `-- test-robot
-        `-- data.json
-  |-- src
-    `-- main.js
-  |-- package.json
-  \-- README.md
-  ```
+  3. **init** will generate the following some files (_explained below_)
   * `config/manifest.json` - The [Manifest](https://github.com/RobotUnion/rallf-js-sdk/wiki/Manifest) holds information about your Task, e.g: name, version, fqtn
-  * `mocks/test.mock.js` - [Mocks](https://github.com/RobotUnion/rallf-js-sdk/wiki/Testing:-Mocks) are just the way of testing your tasks locally, without a [Incubator]()
-  * `robots/test-robot` - [Robots]() TODO...
+  * `mocks/test.task.com/index.js` - [Mocks](https://github.com/RobotUnion/rallf-js-sdk/wiki/Testing:-Mocks) are just the way of testing your tasks locally, without a [Incubator]()
+  * `robots/test-robot/` - [Robots]() TODO...
   * `src/main.js` - This is the main file of the task, the one that will get executed
 
 
@@ -37,11 +24,11 @@ You will need to have [NodeJS](https://nodejs.org/es/) and [npm](https://www.npm
 ## Running 
 ### Running a task
   * `npm start`
-  * `rallf-runner run --mock test --input {}`    
+  * `rallf-runner run --robot test-robot --input {}`    
     
 ### Running a Skill
   * `npm run run:getTitle`
-  * `rallf-runner run --mock test --input {} --method getTitle`    
+  * `rallf-runner run -r test-robot --method getTitle`    
       * If method is passed it will asume it is a skill and will run that method
 
 
