@@ -11,16 +11,23 @@ There are tow ways of generating a task:
 4. Install the sdk: `npm install rallf-js-sdk --save`
 5. Now you can create the needed folder/file structure:
 ```
-|-- mocks
-  `-- test.mock.js
 |-- config
   `-- manifest.json
 |-- src
   `-- main.js
+|-- mocks
+  `-- test.mock.js
 |-- robots
-  `-- test-robot
+  `-- nullrobot
 \-- package.json
 ```
+  * `config/manifest.json` - The [Manifest](https://github.com/RobotUnion/rallf-js-sdk/wiki/Manifest) holds information about your Task, e.g: name, version, fqtn
+  * `src/main.js` - This is the main file of the task, the one that will get executed
+  * `mocks/test.task.com/index.js` - [Mocks](https://github.com/RobotUnion/rallf-js-sdk/wiki/Testing:-Mocks) are just the way of testing your tasks locally, without a [Incubator]()
+  * `robots/nullrobot/` - [Robots](https://github.com/RobotUnion/rallf-js-sdk/wiki/Integration---Robot) TODO...
+
+
+
 Example of `config/manifest.json`:
 ```js
 /* File: 'config/manifest.json' */
@@ -40,25 +47,36 @@ Example of `config/manifest.json`:
 Example of `src/main.js`:
 ```js
 /* File: 'src/main.js' */
-const rallf = require('rallf-js-sdk');
+const { Task } = require('rallf-js-sdk');
 
-class TestTask extends rallf.Task {
+
+/**
+ * TestTask task opens github and returns the title of the page upon it is loaded.
+ * To learn more about javascript selenium api, see https://seleniumhq.github.io/selenium/docs/api/javascript/index.html
+ */
+class TestTask extends Task {
   constructor() {
     super();
     this.firefox = null;
   }
 
   /**
+   * Warmup function, used to load browsers ahead of time, before start method is called
+   */
+  async warmup() {
+    this.logger.debug('warmup');
+
+    // Initialize firefox and get instance of WebDriver
+    this.firefox = await this.devices.get('firefox');  
+  }
+
+  /**
    * This function will run once everything is properly loaded and set to go
-   * @param {any} input
+   * @param {any} input - this is the input of your task, provided by the consumer
    */
   async start(input) {
-
-    // Initialize firefox and return instance of WebDriver
-    this.firefox = await this.devices.get('firefox');
-
     // You can log stuff via the available logger
-    this.logger.debug(`Task TestTask started with robot: ${robot.kb.id}`);
+    this.logger.debug(`${this.name} started`);
 
     // Let's load github.com
     await this.firefox.get('https://github.com');
@@ -68,38 +86,30 @@ class TestTask extends rallf.Task {
 
     return title;
   }
-}
-module.exports = TestTask ;
-```
-Example of `mocks/test.mock.js`:
-```js
-/* File: 'mocks/test.mock.js' */
-module.exports = {
-  robot: {
-    cwd: './robots/robot-test',
-    skills: {
-      'com.keff.facebook': {
-        methods: {
-          post(data) {
-            /* Here you can simulate the behaviour of the skill */
-            if (!data.post_message) {
-              return { error: "'post_message' parameter is required" };
-            }
-            return { status: 'successs', message: 'Posted: ${data.post_message}' };
-          }
-        }
-      }
-    },
-    devices: [
-      {
-        name: 'firefox',                 // The name of the device, must match the one you request in `Devices.get(device_name)`
-        driver_path: '/path/to/driver',  // Path to driver, geckodriver in this case #optional
-        bin_path: '/path/to/binary',     // Path to binary, firefox in this case #optional
-        headless: false                  // Only for development, if device should be headless
-      }
-    ]
+
+ 
+  /**
+   * This function will happen once start finishes, and before killing execution
+   * You can get rid of devices by yourself here, or they will be closed after
+   */
+  async cooldown() {
+    this.logger.debug('cooldown');
+    await this.devices.quit(this.firefox);
   }
-};
+}
+module.exports = TestTask;
+```
+
+Example of `robots/nullrobot/devices.json`:
+```js
+/* File: 'robots/nullrobot/devices.json' */
+{
+  "firefox": {
+    "platform": "selenium",
+    "kind": "driver",
+    "device": "firefox"
+  }
+}
 ```
 
 ### Automatic
