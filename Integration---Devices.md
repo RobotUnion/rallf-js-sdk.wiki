@@ -19,20 +19,20 @@ class MyTask extends Task {
 List of available devices.
 
 ## Methods
-### Task.get
-> Returns instance of device, can be one of: `WebDriver, ...`
+### Task.devices.get
+> Returns instance of device, can be one of: [WebDriver](https://seleniumhq.github.io/selenium/docs/api/javascript/index.html), [WebdriverIO](http://appium.io/docs/en/commands/session/create/), ...
 
-Signature: `async Task.get(device_name): any`
+Signature: `async Task.Devices.get(device_name): WebDriver | WebdriverIO.Client`
   * `device_name: string`
 
-### Task.quit
+### Task.devices.quit
 > Quits a device
 
-Signature: `async Task.quit(device): any`
+Signature: `async Task.Devices.quit(device): any`
   * `device: WebDriver|...`
 
-### Task.quitAll
+### Task.devices.quitAll
 > Quits all opened devices
 
-Signature: `async Task.quitAll(): any`
+Signature: `async Task.Devices.quitAll(): any`
 
