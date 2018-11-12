@@ -1,4 +1,4 @@
-# Task events
+# Task events # DEPRECATED
 Okay, so from the Task you can set a series of listeners for internal and external events, list of events [here]().
 
 ### Listening to events
