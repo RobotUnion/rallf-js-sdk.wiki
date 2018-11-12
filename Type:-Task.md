@@ -21,55 +21,39 @@ class Test extends rallf.Task {
 ``` 
 Then for testing purposes you should create this mock:
 ```js
-/* file: mocks/test.mock.js */
+/* file: mocks/com.keff.fac3ebook/index.js */
 module.exports = {
-  robot: {
-    cwd: "/path/to/robot",
-    skills: {
-      'com.keff.fac3ebook': {
-        methods: {
-          post(data) {
-            /* Here you can simulate the behaviour of the skill */
-            if (!data.post_message) {
-              return { error: "'post_message' parameter is required" };
-            }
-            return { status: 'successs', message: 'Posted: ${data.post_message}' };
-          }
-        }
+  methods: {
+    post(data) {
+      /* Here you can simulate the behaviour of the skill */
+      if (!data.post_message) {
+        return { error: "'post_message' parameter is required"};
       }
+      return { status: 'successs', message: 'Posted: ${data.post_message}'};
     }
   }
 }
 ```
-And when you run your task you should pass `--mock test`, and that mock will be used.
+And when you run your task you could pass `--mock_path mocks`, and that mock path will be used.
 
 
 ### Devices
-If you want to test with devices, you must also add them to your mock or make use of: [rallf-device-manager]().
+If you want to test with devices, you must add them to your robot.
 
-Adding adevices by hand, you should add the following to your mock's robot:
+Adding a device by hand, you should add the following to your robot:
 ```js
-/* file: mocks/test.mock.js */
-module.exports = {
-  ...
-  robot: {
-    cwd: '',
-    devices: [
-      {
-        name: 'firefox',                 // The name of the device, must match the one you request in `Devices.get(device_name)`
-        driver_path: '/path/to/driver',  // Path to driver, geckodriver in this case #optional
-        bin_path: '/path/to/binary',     // Path to binary, firefox in this case #optional
-        headless: false                  // Only for development, if device should be headless
-      }
-    ]
+/* file: robots/test-robot/devices.json */
+{
+  "firefox": {
+    "platform": "selenium",
+    "kind": "driver",
+    "device": "firefox"
   }
-  ...
 }
-
 ```
+Then when running you can pass the robot passing `--robot test-robot` to [rallf-runner](https://github.com/RobotUnion/rallf-js-sdk/wiki/CLI---runner) 
 
-
-### Events
+### Events # Unstable - DONT USE
 You can also test external events making use of [rallf-runner send-event](), wich allows you to send events to your task.
 
 Let's say you have this task:
