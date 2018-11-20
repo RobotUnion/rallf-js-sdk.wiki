@@ -22,7 +22,7 @@
 [![Dependencies][npm-deps-img]][github-link]
 [![wiki][wiki-img]][wiki-link]
 
-Toolset to create, test & deploy **Tasks** for [RALLF][rallf-link]
+Toolset to create, test & deploy **Tasks** for [RALLF][rallf-link] _(**NodeJS** Edition)_
 
 ## Introduction
 * [Home][wiki-link]
