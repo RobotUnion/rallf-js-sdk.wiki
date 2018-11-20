@@ -12,11 +12,10 @@
 Runs a task
 #### Options:
   * `-t --task <task>`      path task, default to cwd
-  * `-r --robot <robot>`    what robot to be used (default: "nullrobot")
+  * `-r --robot <robot>`    what robot to be used _(default: "nullrobot")_
   * `-i --input <input>`    tasks input
   * `-m --mocks <mocks>`    mocks folder
-  * `-f --method <method>`  run method in skill (default: "warmup")
-  * `-s --subroutines`      shows all subroutines it has executed, list of fns
+  * `-f --method <method>`  run method in skill _(default: "warmup")_
   * `-T --tty`              if TTY should be set
   * `-v --verbose`          shows  verbose logging
   * `-h, --help`            output usage information
