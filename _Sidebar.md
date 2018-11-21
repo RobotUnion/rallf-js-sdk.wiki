@@ -5,6 +5,7 @@
 * [Getting Started](https://github.com/RobotUnion/rallf-js-sdk/wiki/Getting-Started)
 * [Creating Tasks](https://github.com/RobotUnion/rallf-js-sdk/wiki/Creating-Tasks)
 * [Running Tasks](https://github.com/RobotUnion/rallf-js-sdk/wiki/Running-Tasks)
+* [Testing Tasks](https://github.com/RobotUnion/rallf-js-sdk/wiki/Testing-Tasks)
 
 ## Task Types
 * [Type: Task](https://github.com/RobotUnion/rallf-js-sdk/wiki/Type:-Task)
