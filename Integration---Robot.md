@@ -8,7 +8,7 @@ e.g:
 class MyTask extends Task {
   ...
   async start(input) {
-    this.robot.readFile(); // <<<<<
+    this.robot.delegateLocal('skill.example.com', 'testMethod', {}).then();
   }
   ...
 }
