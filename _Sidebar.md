@@ -22,6 +22,7 @@
 * [Robot](https://github.com/RobotUnion/rallf-js-sdk/wiki/Integration---Robot)
 * [Task](https://github.com/RobotUnion/rallf-js-sdk/wiki/Integration---Task)
 * [Devices](https://github.com/RobotUnion/rallf-js-sdk/wiki/Integration---Devices)
+* [Logger](https://github.com/RobotUnion/rallf-js-sdk/wiki/Integration---Logger)
 
 ## CLI
 * [Runner](https://github.com/RobotUnion/rallf-js-sdk/wiki/CLI---runner)
