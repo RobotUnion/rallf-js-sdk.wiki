@@ -29,7 +29,7 @@ Signature: `Robot.delegateRemote(skill_id, skill_method, skill_data, options): P
   * `skill_method: String`
   * `skill_data: any`
   * `options: any`
-
+<!--
 ### Robot.saveJSON
 Signature: `Robot.saveJSON(filepath, json, options): void`
   * `filepath: String`
@@ -79,4 +79,4 @@ Signature: `Robot.ensureFile(filepath): void`
 > Ensures a directory exists, if not it will create the directory and necesary sub-directories
 
 Signature: `Robot.ensureDir(dirpath): void`
-  * `dirpath: String`
+  * `dirpath: String`-->
