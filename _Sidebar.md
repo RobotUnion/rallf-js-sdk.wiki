@@ -24,5 +24,6 @@
 
 ## CLI
 * [Runner](https://github.com/RobotUnion/rallf-js-sdk/wiki/CLI---runner)
+* [Init](https://github.com/RobotUnion/rallf-js-sdk/wiki/CLI---init)
 * [Packager](https://github.com/RobotUnion/rallf-js-sdk/wiki/CLI---packager)
 
