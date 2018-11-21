@@ -29,6 +29,7 @@ Toolset to create, test & deploy **Tasks** for [RALLF][rallf-link] _(**NodeJS** 
 * [Getting Started](https://github.com/RobotUnion/rallf-js-sdk/wiki/Getting-Started)
 * [Creating Tasks](https://github.com/RobotUnion/rallf-js-sdk/wiki/Creating-Tasks)
 * [Running Tasks](https://github.com/RobotUnion/rallf-js-sdk/wiki/Running-Tasks)
+* [Testing Tasks](https://github.com/RobotUnion/rallf-js-sdk/wiki/Testing-Tasks)
 
 ## Task Types
 There are two types of task you can create:
