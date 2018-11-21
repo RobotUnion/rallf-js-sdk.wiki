@@ -5,12 +5,12 @@
 [testing-tasks]: https://github.com/RobotUnion/rallf-js-sdk/wiki/Testing-Tasks
 
 # RALLF Task?
-Exlanation on what Tasks are, how to create them, and how to test and deploy them.
+Exlanation on [what Tasks are](#what-is-it), how to [create them](#how-to-create-one), and how to [test](#how-to-test-them) and [deploy](#how-to-deploy-them) them.
 
 
 ## What is it?
-Tasks are basically programs made by the Developers and sold in the [rallf.com](rallf.com) market, wich perform some actions.  
-Tasks will be uploaded to [rallf.com](rallf.com) where Cosnumers will rent/use them, this means they will be executed in an [Incubator][incubator-link] environment, with a [Robot][robot-link] that matches your demands.  
+* Tasks are basically programs made by the Developers and rented in the [rallf.com](rallf.com) market, wich perform some actions.  
+* Tasks will be uploaded to [rallf.com](rallf.com) where Consumers will rent/use them, this means they will be executed in an [Incubator][incubator-link] environment, with a [Robot][robot-link] that matches your demands.  
 
 ## Ho to create one?
 It's very simple to create Tasks, just follow this: [Creating Tasks][creating-tasks-link].
