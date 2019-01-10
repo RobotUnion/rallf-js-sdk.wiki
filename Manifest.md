@@ -34,7 +34,9 @@ The version of the sdk used
 This is a unique identifier for your task, must be a valid [FQDN](https://es.wikipedia.org/wiki/FQDN)
 
 ### Language
-The language of the task can be: `nodejs` or `python`.
+The language of the task can be one of:
+* [NodeJS](https://github.com/RobotUnion/rallf-js-sdk)
+* [Python](https://github.com/RobotUnion/rallf-python-sdk)
 
 ### Type
 If your task is a task or a [skill](https://github.com/RobotUnion/rallf-js-sdk/wiki/Skill):
