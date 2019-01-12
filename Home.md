@@ -14,15 +14,25 @@
 [wiki-img]: https://img.shields.io/badge/wiki-github-green.svg?longCache=true&style=flat-square
 [wiki-link]: https://github.com/RobotUnion/rallf-js-sdk/wiki
 
-# rallf-js-sdk docs
-[![License][license-img]][github-link]
-[![Website][rallf-status-img]][rallf-link]
+<p align="center">
+  <a href="http://rallf.com">
+    <img src="https://robotunion.net/wp-content/uploads/2016/10/CREAR-BOT3.png" height="200">
+  </a>
+</p>
+<h3 align="center">rallf-js-sdk <code>Wiki(v0.x)</code></h3>
+<div align="center">
+<p>
+Toolset to create, test & deploy <b>Tasks</b> for <a href="https://rallf.com">RALLF</a> <i>(<b>NodeJS</b> Edition)</i>
+</p>
+
+
 [![npm][npm-version-img]][npm-link]
 [![GitHub package version][gh-pkg-version-img]][github-link]
+[![License][license-img]][github-link]
+[![Website][rallf-status-img]][rallf-link]
 [![Dependencies][npm-deps-img]][github-link]
 [![wiki][wiki-img]][wiki-link]
-
-Toolset to create, test & deploy **Tasks** for [RALLF][rallf-link] _(**NodeJS** Edition)_
+</div>
 
 ## Introduction
 * [Home][wiki-link]
