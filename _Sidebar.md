@@ -13,9 +13,8 @@
 
 ## Technical
 * [Home](https://github.com/RobotUnion/rallf-js-sdk/wiki/Technical-Docs)
-* [Events](https://github.com/RobotUnion/rallf-js-sdk/wiki/Events)
-* [Mocks](https://github.com/RobotUnion/rallf-js-sdk/wiki/Mocks)
-* [Manifest](https://github.com/RobotUnion/rallf-js-sdk/wiki/Manifest)
+* [Manifest File](https://github.com/RobotUnion/rallf-js-sdk/wiki/Manifest)
+* [Devices File](https://github.com/RobotUnion/rallf-js-sdk/wiki/Robot-Devices)
 
 ## Integration
 * [Home](https://github.com/RobotUnion/rallf-js-sdk/wiki/Integration)
