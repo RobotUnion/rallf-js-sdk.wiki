@@ -24,7 +24,8 @@
 * [Logger](https://github.com/RobotUnion/rallf-js-sdk/wiki/Integration---Logger)
 
 ## CLI
-* [Runner](https://github.com/RobotUnion/rallf-js-sdk/wiki/CLI---runner)
-* [Init](https://github.com/RobotUnion/rallf-js-sdk/wiki/CLI---init)
-* [Packager](https://github.com/RobotUnion/rallf-js-sdk/wiki/CLI---packager)
+* [`rallf-js`](https://github.com/RobotUnion/rallf-js-sdk/wiki/CLI)
+* ~~[Runner](https://github.com/RobotUnion/rallf-js-sdk/wiki/CLI---runner)~~
+* ~~[Init](https://github.com/RobotUnion/rallf-js-sdk/wiki/CLI---init)~~
+* ~~[Packager](https://github.com/RobotUnion/rallf-js-sdk/wiki/CLI---packager)~~
 
