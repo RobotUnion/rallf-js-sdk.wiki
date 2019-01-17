@@ -114,6 +114,6 @@ Example of `robots/nullrobot/devices.json`:
 
 ### Automatic 
 You can generate a project by installing rallf-js-sdk globaly `npm install rallf-js-sdk -g`,  
-then you can generate a project with: `rallf-init`, wich will ask some questions.
+then you can generate a project with: `rallf-js init`, wich will ask some questions.
    * You can pass `--skill` and a Skill template will be used
-> Check [`rallf-init`](https://github.com/RobotUnion/rallf-js-sdk/wiki/CLI---init) for more info
+> Check [`rallf cli`](https://github.com/RobotUnion/rallf-js-sdk/wiki/CLI) for more info
