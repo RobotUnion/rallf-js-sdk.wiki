@@ -1,4 +1,13 @@
 
+[docs:manifest]: https://github.com/RobotUnion/rallf-js-sdk/wiki/Manifest
+[docs:cli]: https://github.com/RobotUnion/rallf-js-sdk/wiki/CLI---runner
+[docs:Task]: https://github.com/RobotUnion/rallf-js-sdk/wiki/Integration---Task
+[docs:Skill]: https://github.com/RobotUnion/rallf-js-sdk/wiki/Integration---Skill
+[docs:Running]: https://github.com/RobotUnion/rallf-js-sdk/wiki/Running-Tasks
+[docs:Creating]: https://github.com/RobotUnion/rallf-js-sdk/wiki/Creating-Tasks
+[docs:GettingStarted]: https://github.com/RobotUnion/rallf-js-sdk/wiki/Getting-Started
+
+
 [license-img]: https://img.shields.io/github/license/RobotUnion/rallf-js-sdk.svg?style=flat-square
 [github-link]: https://github.com/RobotUnion/rallf-js-sdk
 
@@ -26,15 +35,12 @@ Toolset to create, test & deploy <b>Tasks</b> for <a href="https://rallf.com">RA
 </p>
 
 
-[![npm][npm-version-img]][npm-link]
-[![GitHub package version][gh-pkg-version-img]][github-link]
-[![License][license-img]][github-link]
-[![Website][rallf-status-img]][rallf-link]
-[![Dependencies][npm-deps-img]][github-link]
-[![wiki][wiki-img]][wiki-link]
+[`🔗 Getting Started`][docs:GettingStarted]
+[`🔗 Creating`][docs:Creating]
+[`🔗 Running`][docs:Running]
+[`🔗 CLI`][docs:cli]
+[`🔗 Manifest`][docs:manifest]
+[`🔗 Skill`][docs:Skill]
+[`🔗 Task`][docs:Task]
 
-[`🔗 Getting Started`](https://github.com/RobotUnion/rallf-js-sdk/wiki/Getting-Started)
-[`🔗 Installing`](https://github.com/RobotUnion/rallf-js-sdk/wiki/Getting-Started#installation)
-[`🔗 Creating a Task`](https://github.com/RobotUnion/rallf-js-sdk/wiki/Getting-Started#create-simple-task)
-[`🔗 Running a task`](https://github.com/RobotUnion/rallf-js-sdk/wiki/Getting-Started#running)
 </div>
