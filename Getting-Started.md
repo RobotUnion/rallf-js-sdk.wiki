@@ -3,7 +3,7 @@ You will need to have [NodeJS](https://nodejs.org/es/) and [npm](https://www.npm
 > Recomended to have Firefox installed as well as [geckodriver](https://github.com/mozilla/geckodriver/releases)
 
 ## Installation
-* Run `npm install rallf-js-sdk -g` to install the sdk and have access to global [commands]()
+* Run `npm install rallf-js-sdk -g` to install the sdk and have access to global [commands](https://github.com/RobotUnion/rallf-js-sdk/wiki/CLI)
 
 ## Create simple Task
   1. Create an empty folder: `mkdir test-task && cd test-task`
@@ -24,11 +24,11 @@ You will need to have [NodeJS](https://nodejs.org/es/) and [npm](https://www.npm
 ## Running 
 ### Running a task
   * `npm start`
-  * `rallf-runner run --robot test-robot --input {}`    
+  * `rallf-js run --robot test-robot --input {}`    
     
 ### Running a Skill
   * `npm run run:getTitle`
-  * `rallf-runner run -r test-robot --method getTitle`    
+  * `rallf-js run -r test-robot --method getTitle`    
       * If method is passed it will asume it is a skill and will run that method
 
 
