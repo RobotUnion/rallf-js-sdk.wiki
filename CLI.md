@@ -1,5 +1,6 @@
 # `rallf-js` cli
-Main cli for the rallf-js-sdk. If you installed `rallf-js-sdk` **globally** you will have access to the `rallf-js` command.
+**Main cli for the rallf-js-sdk.**  
+If you installed `rallf-js-sdk` **globally** you will have access to the `rallf-js` command.
 
 > Usage: rallf-js [options] [command]
 
@@ -33,5 +34,11 @@ Packages rallf task
   * `-i, --input <input_path>`     The path of the task to be packaged _(default: "./")_
   * `-i, --output <output_path>`   The path output path of the packaged task _(default: "./output")_
 
+
+### `publish [options]` > NOT-IMPLEMENTED-YET
+Publishes rallf task to the market.
+
+#### Options:
+  * `-h, --help`     Output usage information
 
 
