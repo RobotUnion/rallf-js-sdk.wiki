@@ -1,5 +1,5 @@
 # `rallf-js` cli
-Main cli for the rallf-js-sdk.
+Main cli for the rallf-js-sdk. If you installed `rallf-js-sdk` **globally** you will have access to the `rallf-js` command.
 
 > Usage: rallf-js [options] [command]
 
