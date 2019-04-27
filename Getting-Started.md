@@ -7,7 +7,7 @@ You will need to have [NodeJS](https://nodejs.org/es/) and [npm](https://www.npm
 
 ## Create simple Task
   1. Create an empty folder: `mkdir test-task && cd test-task`
-  2. Init a task project with: `rallf-init`  
+  2. Init a task project with: `rallf-js init`  
      2.1. Init will ask some questions
   3. **init** will generate the following files:
   * `config/manifest.json` - The [Manifest](https://github.com/RobotUnion/rallf-js-sdk/wiki/Manifest) holds information about your Task, e.g: name, version, fqtn
